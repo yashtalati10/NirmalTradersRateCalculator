@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIRMAL TRADERS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:500px;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+h1{
+    text-align:center;
+    color:#0f172a;
+    margin-bottom:25px;
+    font-size:34px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#334155;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid #e2e8f0;
+    border-radius:10px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+input:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.result{
+    margin-top:20px;
+    display:none;
+    background:#f8fafc;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+}
+
+.size{
+    font-size:18px;
+    color:#475569;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.weight{
+    font-size:18px;
+    color:#2563eb;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.rate{
+    font-size:42px;
+    color:#16a34a;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+@media(max-width:480px){
+
+    .card{
+        padding:20px;
+    }
+
+    h1{
+        font-size:26px;
+    }
+
+    .rate{
+        font-size:34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>NIRMAL TRADERS 🛍️</h1>
+
+    <div class="input-group">
+        <label>Width</label>
+        <input type="number" id="width" placeholder="Enter Width">
+    </div>
+
+    <div class="input-group">
+        <label>Height</label>
+        <input type="number" id="height" placeholder="Enter Height">
+    </div>
+
+    <div class="input-group">
+        <label>Folding (Optional)</label>
+        <input type="number" id="folding" placeholder="0">
+    </div>
+
+    <div class="input-group">
+        <label>GSM</label>
+        <input type="number" id="gsm" placeholder="Enter GSM">
+    </div>
+
+    <div class="input-group">
+        <label>Rate Per Kg (₹)</label>
+        <input type="number" id="price" placeholder="Enter Rate Per Kg">
+    </div>
+
+    <button onclick="calculateRate()">Calculate Rate</button>
+
+    <div class="result" id="resultBox">
+        <div class="size" id="sizeText"></div>
+        <div class="weight" id="weightText"></div>
+        <div class="rate" id="rateText"></div>
+    </div>
+
+    <div class="footer">
+        © NIRMAL TRADERS
+    </div>
+
+</div>
+
+<script>
+
+function calculateRate(){
+
+    let width = parseFloat(document.getElementById("width").value);
+    let height = parseFloat(document.getElementById("height").value);
+    let folding = parseFloat(document.getElementById("folding").value) || 0;
+    let gsm = parseFloat(document.getElementById("gsm").value);
+    let price = parseFloat(document.getElementById("price").value);
+
+    if(isNaN(width)){
+        alert("Please re-enter Width.");
+        document.getElementById("width").focus();
+        return;
+    }
+
+    if(isNaN(height)){
+        alert("Please re-enter Height.");
+        document.getElementById("height").focus();
+        return;
+    }
+
+    if(isNaN(gsm)){
+        alert("Please re-enter GSM.");
+        document.getElementById("gsm").focus();
+        return;
+    }
+
+    if(isNaN(price)){
+        alert("Please re-enter Rate Per Kg.");
+        document.getElementById("price").focus();
+        return;
+    }
+
+    if(width <= 0){
+        alert("Width must be greater than 0.");
+        document.getElementById("width").focus();
+        return;
+    }
+
+    if(height <= 0){
+        alert("Height must be greater than 0.");
+        document.getElementById("height").focus();
+        return;
+    }
+
+    if(gsm <= 0){
+        alert("GSM must be greater than 0.");
+        document.getElementById("gsm").focus();
+        return;
+    }
+
+    if(price <= 0){
+        alert("Rate Per Kg must be greater than 0.");
+        document.getElementById("price").focus();
+        return;
+    }
+
+    // Excel Formula Logic
+
+    let flatWidth = width + folding;
+
+    let cutHeight = (height * 2) + folding + 4;
+
+    let area = flatWidth * cutHeight;
+
+    const FIXED_WEIGHT = 60;
+
+    let totalArea = area + FIXED_WEIGHT;
+
+    let netWeight = (totalArea / 1521) * gsm;
+
+    let rate = (netWeight * price) / 1000;
+
+    let sizeText = width + " × " + height + " × " + folding;
+
+    document.getElementById("sizeText").innerHTML =
+        "Size : " + sizeText;
+
+    document.getElementById("weightText").innerHTML =
+        "Net Weight : " + netWeight.toFixed(2) + " kg / 1000 bags";
+
+    document.getElementById("rateText").innerHTML =
+        "₹ " + rate.toFixed(2);
+
+    document.getElementById("resultBox").style.display = "block";
+
+    alert(
+        "Size : " + sizeText +
+        "\nNet Weight : " + netWeight.toFixed(2) + " kg / 1000 bags" +
+        "\nRate : ₹" + rate.toFixed(2)
+    );
+}
+
+document.addEventListener("keydown", function(event){
+    if(event.key === "Enter"){
+        calculateRate();
+    }
+});
+
+</script>
+
+</body>
+</html>
